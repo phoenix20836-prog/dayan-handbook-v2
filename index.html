@@ -1361,6 +1361,129 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 @media (max-width: 360px) { #drawer-sfx .mql-tabs button { padding: 7px 8px; font-size: 12px; } .mql-scopes button { padding: 6px 7px; font-size: 12px; } }
 @media (min-width: 1024px) { #drawer-sfx .mql-tabs, #drawer-sfx #mql-expand, #mql-qlab { display: none !important; } }
 
+
+/* ===== dayan v2: 小黑屋獨立框（與主場環節明確區隔） ===== */
+#script-root .dy-droom {
+  position: relative;
+  margin: 22px 0 !important;
+  border-radius: 14px !important;
+  border: 2px solid #C084FC !important;
+  border-left: 6px solid #F59E0B !important;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(245, 158, 11, 0.06) 120px, rgba(168, 85, 247, 0.07)) !important;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28), 0 0 22px rgba(168, 85, 247, 0.22), 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden;
+  padding: 0 0 6px;
+}
+#script-root .dy-droom.my-room {
+  box-shadow: 0 0 0 2px var(--role-accent), 0 0 26px rgba(168, 85, 247, 0.35) !important;
+}
+#script-root .dy-droom > .dy-droom-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.30));
+  border-bottom: 2px solid rgba(245, 158, 11, 0.65);
+}
+#script-root .dy-droom-badge {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 900; letter-spacing: 0.04em;
+  color: #1A0F00; background: linear-gradient(90deg, #FBBF24, #F59E0B);
+  border: 1px solid #FDE68A;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+#script-root .dy-droom > .dy-droom-head > .rh {
+  flex: 1 1 auto; min-width: 0;
+  padding: 0 !important; background: transparent !important; border: 0 !important;
+  font-size: 14.5px; font-weight: 900; color: #F5D0FE !important;
+}
+#script-root .dy-droom .rm {
+  padding: 8px 16px;
+  border-bottom: 1px dashed rgba(192, 132, 252, 0.35);
+}
+#script-root .dy-droom .rbody { padding: 10px 14px 8px; }
+#script-root .dy-droom .stage {
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px dashed rgba(192, 132, 252, 0.40);
+}
+#script-root .dy-droom .card { background: rgba(168, 85, 247, 0.07); }
+#script-root .dy-droom button.mp {
+  background: rgba(168, 85, 247, 0.20) !important;
+  border: 1.5px solid #C084FC !important;
+  color: #F3E8FF !important;
+  box-shadow: inset 3px 0 0 #F59E0B;
+}
+#script-root .dy-droom button.mp::before { content: "🔒 "; font-size: 0.9em; }
+#script-root .dy-droom button.mp.playing {
+  background: #7E22CE !important; color: #fff !important;
+  box-shadow: inset 3px 0 0 #F59E0B, 0 0 0 2px rgba(192, 132, 252, 0.45);
+}
+#script-root .sum-droom.dy-droom-sum {
+  border: 2px solid #C084FC !important;
+  border-left: 5px solid #F59E0B !important;
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: rgba(168, 85, 247, 0.08);
+}
+#script-root .sum-droom.dy-droom-sum > h3::before { content: "🔒 "; }
+.room-card.dy-droom-card {
+  position: relative;
+  border: 2px solid #C084FC !important;
+  border-left: 5px solid #F59E0B !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(245, 158, 11, 0.05)) !important;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.18);
+  padding: 10px 11px !important;
+  margin: 10px 0 !important;
+}
+.room-card.dy-droom-card.mine { box-shadow: 0 0 0 2px var(--role-accent), 0 0 16px rgba(168, 85, 247, 0.28) !important; }
+.room-card .dy-droom-badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  font-size: 11px; font-weight: 900; letter-spacing: 0.03em;
+  color: #1A0F00; background: linear-gradient(90deg, #FBBF24, #F59E0B);
+  border: 1px solid #FDE68A;
+}
+.room-card.dy-droom-card .room-card-title {
+  color: #F5D0FE !important;
+  padding-bottom: 6px; margin-bottom: 6px;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.55);
+}
+.room-card.dy-droom-card .room-play {
+  background: rgba(168, 85, 247, 0.22) !important;
+  border: 1.5px solid #C084FC !important;
+  color: #F3E8FF !important;
+}
+.room-card.dy-droom-card .room-play::before { content: "🔒"; font-size: 0.9em; }
+[data-theme="light"] #script-root .dy-droom {
+  border-color: #9333EA !important;
+  border-left-color: #D97706 !important;
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.10), rgba(217, 119, 6, 0.05) 120px, rgba(147, 51, 234, 0.05)) !important;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.30), 0 6px 18px rgba(88, 28, 135, 0.14) !important;
+}
+[data-theme="light"] #script-root .dy-droom > .dy-droom-head {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.20), rgba(147, 51, 234, 0.16));
+  border-bottom-color: rgba(217, 119, 6, 0.60);
+}
+[data-theme="light"] #script-root .dy-droom > .dy-droom-head > .rh { color: #581C87 !important; }
+[data-theme="light"] #script-root .dy-droom .stage,
+[data-theme="light"] #script-root .dy-droom .card { background: rgba(147, 51, 234, 0.05); }
+[data-theme="light"] #script-root .dy-droom button.mp {
+  background: rgba(147, 51, 234, 0.10) !important;
+  border-color: #9333EA !important;
+  color: #581C87 !important;
+  box-shadow: inset 3px 0 0 #D97706;
+}
+[data-theme="light"] #script-root .dy-droom button.mp.playing { background: #7E22CE !important; color: #fff !important; }
+[data-theme="light"] #script-root .sum-droom.dy-droom-sum { border-color: #9333EA !important; border-left-color: #D97706 !important; background: rgba(147, 51, 234, 0.06); }
+[data-theme="light"] .room-card.dy-droom-card {
+  border-color: #9333EA !important; border-left-color: #D97706 !important;
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.10), rgba(217, 119, 6, 0.04)) !important;
+  box-shadow: 0 4px 12px rgba(88, 28, 135, 0.10);
+}
+[data-theme="light"] .room-card.dy-droom-card .room-card-title { color: #581C87 !important; border-bottom-color: rgba(217, 119, 6, 0.55); }
+[data-theme="light"] .room-card.dy-droom-card .room-play { background: rgba(147, 51, 234, 0.10) !important; border-color: #9333EA !important; color: #581C87 !important; }
+[data-theme="light"] .room-card.dy-droom-card .room-play.playing { background: #7E22CE !important; color: #fff !important; }
 </style>
 </head>
 <body>
@@ -2101,6 +2224,70 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
   }
 
+  // ==================== dayan v2: 小黑屋獨立框 ====================
+  const DY_DROOM_BADGE = "🔒 小黑屋・獨立環節";
+  const DY_DROOM_HEAD_RE = /^\s*(?:🚪|🔒)?\s*(?:小黑屋|小房間|私聊房間|私聊|副房|黑屋)/;
+  function dyMakeBadge(asDiv) {
+    const b = document.createElement(asDiv ? "div" : "span");
+    b.className = "dy-droom-badge";
+    b.textContent = DY_DROOM_BADGE;
+    return b;
+  }
+  function dyFrameOneRoom(room) {
+    if (!room || room.classList.contains("dy-droom")) return;
+    room.classList.add("dy-droom");
+    if (room.querySelector(":scope > .dy-droom-head")) return;
+    const head = document.createElement("div");
+    head.className = "dy-droom-head";
+    head.appendChild(dyMakeBadge(false));
+    const rh = room.querySelector(":scope > .rh");
+    room.insertBefore(head, room.firstChild);
+    if (rh) head.appendChild(rh);
+  }
+  function dyFrameDarkRooms() {
+    const root = $("#script-root");
+    if (!root) return;
+    // 1) 標準 .room 區塊（大宴每個小房間都是 .room）
+    $$(".room", root).forEach(dyFrameOneRoom);
+    // 2) 非 .room 的內嵌小黑屋：只處理「自成一個容器」的小黑屋（容器本身不是 .room，但其標題為小黑屋／小房間…）
+    //    不以標題往後吞併兄弟節點，避免把後面的主場環節包進小黑屋框。
+    $$("div, section, aside, article, details", root).forEach((box) => {
+      if (box.classList.contains("room") || box.classList.contains("dy-droom") || box.closest(".room") || box.closest(".dy-droom")) return;
+      if (box.classList.contains("pane") || box.classList.contains("sum-droom") || box.classList.contains("act-sum") || box.closest(".sum-droom") || box.closest(".act-sum")) return;
+      const cls = String(box.className || "");
+      const first = box.firstElementChild;
+      const headTxt = first ? (first.textContent || "").trim() : "";
+      const clsHit = /(^|[\s_-])(darkroom|dark-room|droom|blackroom)([\s_-]|$)/i.test(cls) && !/droom-pairs|sum-droom/.test(cls);
+      const headHit = first && /^(H3|H4|H5|SUMMARY|HEADER)$/.test(first.tagName) && DY_DROOM_HEAD_RE.test(headTxt) && headTxt.length <= 40;
+      if (!clsHit && !headHit) return;
+      box.classList.add("dy-droom", "dy-droom-inline");
+      if (box.querySelector(":scope > .dy-droom-head")) return;
+      const head = document.createElement("div");
+      head.className = "dy-droom-head";
+      head.appendChild(dyMakeBadge(false));
+      const title = document.createElement("div");
+      title.className = "rh";
+      if (headHit) {
+        title.textContent = headTxt.replace(/^\s*(?:🚪|🔒)\s*/, "");
+        head.appendChild(title);
+        box.insertBefore(head, first);
+        first.remove();
+      } else {
+        if (first && /^(H3|H4|H5)$/.test(first.tagName)) { title.textContent = headTxt; head.appendChild(title); box.insertBefore(head, first); first.remove(); }
+        else { title.textContent = "小黑屋"; head.appendChild(title); box.insertBefore(head, box.firstChild); }
+      }
+    });
+    // 3) 大宴每幕「需要道具」右側的小黑屋摘要欄
+    $$(".sum-droom", root).forEach((d) => d.classList.add("dy-droom-sum"));
+  }
+  function dyDecorateRoomCards() {
+    $$(".room-card").forEach((card) => {
+      if (card.classList.contains("dy-droom-card")) return;
+      card.classList.add("dy-droom-card");
+      card.insertBefore(dyMakeBadge(true), card.firstChild);
+    });
+  }
+
   async function bootApp(data) {
     DATA = data;
     await lmExtendAudioManifest();
@@ -2111,6 +2298,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
     // Inject full verbatim script HTML
     $("#script-root").innerHTML = DATA.mainHtml;
+    dyFrameDarkRooms();
     lmPromoteWitnessAudio();
 
     // Open all <details class="flow"> by default for seamless Cue flow
@@ -2754,6 +2942,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   $$("[data-close]").forEach((b) => b.addEventListener("click", closeDrawers));
 
   function renderPropsDrawer(mode) {
+    try { setTimeout(dyDecorateRoomCards, 0); } catch (e) {}
     $$("#drawer-props .seg-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.pview === mode));
     const box = $("#props-content");
     box.innerHTML = "";
@@ -3025,6 +3214,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
 
   function renderMacProps() {
+    try { setTimeout(dyDecorateRoomCards, 0); } catch (e) {}
     if (!DATA) return;
     const box = $("#mac-props");
     box.innerHTML = "";
