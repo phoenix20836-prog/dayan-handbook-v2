@@ -1484,6 +1484,72 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 [data-theme="light"] .room-card.dy-droom-card .room-card-title { color: #581C87 !important; border-bottom-color: rgba(217, 119, 6, 0.55); }
 [data-theme="light"] .room-card.dy-droom-card .room-play { background: rgba(147, 51, 234, 0.10) !important; border-color: #9333EA !important; color: #581C87 !important; }
 [data-theme="light"] .room-card.dy-droom-card .room-play.playing { background: #7E22CE !important; color: #fff !important; }
+
+/* ===== dayan v2: 正文小黑屋獨立區塊 ===== */
+#script-root .darkroom-independent-box {
+  position: relative;
+  margin: 26px 0 !important;
+  padding: 0 12px 10px;
+  border-radius: 14px;
+  border: 2px solid #C084FC;
+  border-left: 6px solid #F59E0B;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(245, 158, 11, 0.05) 140px, rgba(168, 85, 247, 0.07));
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.26), 0 0 22px rgba(168, 85, 247, 0.20), 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+#script-root .darkroom-independent-box > .drb-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin: 0 -12px 10px;
+  padding: 10px 14px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.30));
+  border-bottom: 2px solid rgba(245, 158, 11, 0.65);
+}
+#script-root .darkroom-independent-box .drb-badge {
+  flex: none; display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 900; letter-spacing: 0.04em;
+  color: #1A0F00; background: linear-gradient(90deg, #FBBF24, #F59E0B);
+  border: 1px solid #FDE68A;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+#script-root .darkroom-independent-box .drb-title {
+  flex: 1 1 auto; min-width: 0;
+  font-size: 14.5px; font-weight: 900; color: #F5D0FE;
+  overflow-wrap: anywhere;
+}
+#script-root .darkroom-independent-box .drb-toggle {
+  flex: none; cursor: pointer;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 800;
+  color: #F3E8FF; background: rgba(168, 85, 247, 0.22);
+  border: 1.5px solid #C084FC;
+}
+#script-root .darkroom-independent-box > .drb-body > :first-child { margin-top: 0; }
+#script-root .darkroom-independent-box > .drb-body > :last-child { margin-bottom: 0; }
+#script-root .darkroom-independent-box .card,
+#script-root .darkroom-independent-box .stage { background-color: rgba(168, 85, 247, 0.07); }
+#script-root .darkroom-independent-box.drb-collapsed { padding-bottom: 0; }
+#script-root .darkroom-independent-box.drb-collapsed > .drb-head { margin-bottom: 0; border-bottom: 0; border-radius: 10px; }
+#script-root .darkroom-independent-box.drb-collapsed > .drb-body { display: none !important; }
+[data-theme="light"] #script-root .darkroom-independent-box {
+  border-color: #9333EA;
+  border-left-color: #D97706;
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.10), rgba(217, 119, 6, 0.04) 140px, rgba(147, 51, 234, 0.05));
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.30), 0 6px 18px rgba(88, 28, 135, 0.14);
+}
+[data-theme="light"] #script-root .darkroom-independent-box > .drb-head {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.20), rgba(147, 51, 234, 0.16));
+  border-bottom-color: rgba(217, 119, 6, 0.60);
+}
+[data-theme="light"] #script-root .darkroom-independent-box .drb-title { color: #581C87; }
+[data-theme="light"] #script-root .darkroom-independent-box .drb-toggle { color: #581C87; background: rgba(147, 51, 234, 0.10); border-color: #9333EA; }
+[data-theme="light"] #script-root .darkroom-independent-box .card,
+[data-theme="light"] #script-root .darkroom-independent-box .stage { background-color: rgba(147, 51, 234, 0.05); }
+@media (max-width: 640px) {
+  #script-root .darkroom-independent-box { margin: 20px 0 !important; padding: 0 8px 8px; }
+  #script-root .darkroom-independent-box > .drb-head { margin: 0 -8px 8px; padding: 8px 10px; }
+  #script-root .darkroom-independent-box.drb-collapsed > .drb-head { margin-bottom: 0; }
+}
 </style>
 </head>
 <body>
@@ -2224,6 +2290,133 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
   }
 
+  // ==================== dayan v2: 正文小黑屋獨立區塊（平面卡片整段包框） ====================
+  const DY_DRB_BADGE = "🔒 小黑屋・獨立區塊";
+  function dyDrbOwnTexts(el) {
+    const out = [];
+    el.querySelectorAll("p, div").forEach((p) => {
+      let own = "";
+      p.childNodes.forEach((n) => { if (n.nodeType === 3) own += n.nodeValue; });
+      own = own.replace(/\s+/g, " ").trim();
+      if (own) out.push(own);
+    });
+    return out;
+  }
+  function dyDrbIsTitleText(t) {
+    if (!t || t.length > 48) return false;
+    if (/全幕不在場/.test(t) || /^\s*※/.test(t)) return false;
+    if (/小黑屋\s*心理建設/.test(t)) return true;
+    if (/副房間流程/.test(t)) return true;
+    if (/^\s*小黑屋\s*[0-9０-９]/.test(t)) return true;
+    if (/[·．‧・]\s*[^·．‧・，。]{0,8}?(小黑屋|黑屋)/.test(t)) {
+      if (/準備|setting|確認|完成後|結束/i.test(t)) return false;
+      if (/心建/.test(t.split(/[（(]/)[0])) return false;
+      return true;
+    }
+    return false;
+  }
+  function dyDrbOpenerTitle(el) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.classList.contains("sec") || el.classList.contains("room") || el.closest(".darkroom-independent-box")) return null;
+    if (el.classList.contains("stage")) {
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      return /^小黑屋\s*[0-9０-９]/.test(t) && t.length <= 40 ? t : null;
+    }
+    if (!el.classList.contains("card")) return null;
+    const hit = dyDrbOwnTexts(el).find(dyDrbIsTitleText);
+    return hit || null;
+  }
+  function dyDrbIsXinjian(el) {
+    if (!el.classList || !el.classList.contains("card")) return false;
+    const tag = el.querySelector(".tag");
+    if (tag && /^\s*小黑\s*[（(]/.test(tag.textContent || "")) return true;
+    return dyDrbOwnTexts(el).some((t) => t.length <= 40 && /小黑心建/.test(t));
+  }
+  function dyDrbIsHandoff(el) {
+    if (!el.classList || !el.classList.contains("card")) return false;
+    const first = dyDrbOwnTexts(el)[0] || "";
+    return /^▲/.test(first) && /門口/.test(first);
+  }
+  function dyDrbEndsAfter(el) {
+    if (!el.classList) return false;
+    const t = (el.textContent || "").replace(/\s+/g, " ");
+    if (el.classList.contains("stage") && /就可以(送|帶).{0,10}回房間/.test(t)) return true;
+    if (el.classList.contains("card") && /回主房間/.test(t)) return true;
+    return false;
+  }
+  function dyDrbMakeBox(flow, opener, title) {
+    const box = document.createElement("div");
+    box.className = "darkroom-independent-box";
+    const head = document.createElement("div");
+    head.className = "drb-head";
+    const badge = document.createElement("span");
+    badge.className = "drb-badge";
+    badge.textContent = DY_DRB_BADGE;
+    const tt = document.createElement("span");
+    tt.className = "drb-title";
+    tt.textContent = title.replace(/^\s*(?:🚩|🔒|🚪)\s*/, "");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "drb-toggle";
+    btn.setAttribute("aria-expanded", "true");
+    btn.textContent = "▾ 收合";
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const collapsed = box.classList.toggle("drb-collapsed");
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.textContent = collapsed ? "▸ 展開" : "▾ 收合";
+    });
+    head.appendChild(badge);
+    head.appendChild(tt);
+    head.appendChild(btn);
+    const body = document.createElement("div");
+    body.className = "drb-body";
+    flow.insertBefore(box, opener);
+    box.appendChild(head);
+    box.appendChild(body);
+    return { box, body };
+  }
+  function dyGroupBodyDarkRooms() {
+    const root = $("#script-root");
+    if (!root) return;
+    $$("details.flow", root).forEach((flow) => {
+      let n = flow.firstElementChild;
+      let guard = 0;
+      while (n && guard++ < 5000) {
+        const title = dyDrbOpenerTitle(n);
+        if (!title) { n = n.nextElementSibling; continue; }
+        const group = [n];
+        let m = n.nextElementSibling;
+        if (!dyDrbEndsAfter(n)) {
+          while (m) {
+            if (m.classList.contains("sec") || m.classList.contains("room") || m.classList.contains("readcue")) break;
+            if (dyDrbOpenerTitle(m)) break;
+            if (dyDrbIsXinjian(m) || dyDrbIsHandoff(m)) break;
+            if (m.classList.contains("stage") && /^\s*公共流程開始前/.test(m.textContent || "")) break;
+            group.push(m);
+            const end = dyDrbEndsAfter(m);
+            m = m.nextElementSibling;
+            if (end) break;
+          }
+        } else {
+          // self-contained opener card
+        }
+        const after = group[group.length - 1].nextElementSibling;
+        const made = dyDrbMakeBox(flow, n, title);
+        group.forEach((g) => made.body.appendChild(g));
+        n = after;
+      }
+    });
+  }
+  function dyDrbReveal(el) {
+    if (!el || !el.closest) return;
+    const box = el.closest(".darkroom-independent-box.drb-collapsed");
+    if (!box) return;
+    box.classList.remove("drb-collapsed");
+    const btn = box.querySelector(":scope > .drb-head > .drb-toggle");
+    if (btn) { btn.setAttribute("aria-expanded", "true"); btn.textContent = "▾ 收合"; }
+  }
+
   // ==================== dayan v2: 小黑屋獨立框 ====================
   const DY_DROOM_BADGE = "🔒 小黑屋・獨立環節";
   const DY_DROOM_HEAD_RE = /^\s*(?:🚪|🔒)?\s*(?:小黑屋|小房間|私聊房間|私聊|副房|黑屋)/;
@@ -2299,6 +2492,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     // Inject full verbatim script HTML
     $("#script-root").innerHTML = DATA.mainHtml;
     dyFrameDarkRooms();
+    dyGroupBodyDarkRooms();
     lmPromoteWitnessAudio();
 
     // Open all <details class="flow"> by default for seamless Cue flow
@@ -2457,6 +2651,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     saveState();
     const el = currentActCues[idx];
     if (el) {
+      try { dyDrbReveal(el); } catch (e) {}
       el.classList.add("cue-active");
       if (doScroll) el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -2568,6 +2763,38 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
     if (!hit) hit = (qlabPlanCues || []).find((c) => c.qid === id) || null;
     return hit;
+  }
+  // T-22: 過場提示音 → default Auto-Follow ↓ (loop 1×)
+  function isTransitionCue(cue) {
+    if (!cue) return false;
+    if (cue.ch === "s") return true;
+    let src = lmSrcKey(cue.src || "");
+    try { src = decodeURIComponent(src); } catch (e) {}
+    const label = (cue.name || "") + " " + src;
+    if (/搖鈴|摇铃/.test(label)) return true;                              // 搖鈴 2.3s
+    if (/準備拜堂|閃聲\.閃電|中毒音[频頻]/.test(label)) return true;      // 短提示音（音效板可插入）
+    return false;
+  }
+  const QLAB_TRANS_AF_VER = 1;
+  function qlabApplyTransitionDefaults(saved, key) {
+    if (!state.qlabTransAfMig || typeof state.qlabTransAfMig !== "object") state.qlabTransAfMig = {};
+    const hasSaved = Array.isArray(saved) && saved.length > 0;
+    // saved plan written before this update: its stored autoFollow:false is the old default, not a user choice
+    const stale = hasSaved && state.qlabTransAfMig[key] !== QLAB_TRANS_AF_VER;
+    const savedAf = new Map();
+    if (hasSaved) saved.forEach((it) => { if (it && it.id && typeof it.autoFollow === "boolean") savedAf.set(it.id, it.autoFollow); });
+    qlabPlanCues.forEach((c) => {
+      if (!isTransitionCue(c)) return;
+      if (hasSaved && !stale && savedAf.has(c.id)) { c.autoFollow = savedAf.get(c.id); return; }
+      if (stale && savedAf.get(c.id) === true) { c.autoFollow = true; return; }
+      c.autoFollow = true;
+      if (state.qlabLoop && Object.prototype.hasOwnProperty.call(state.qlabLoop, c.id) && (!hasSaved || stale)) delete state.qlabLoop[c.id];
+    });
+    if (state.qlabTransAfMig[key] !== QLAB_TRANS_AF_VER) {
+      state.qlabTransAfMig[key] = QLAB_TRANS_AF_VER;
+      if (hasSaved) { try { qlabPersistPlan(); } catch (e) {} }
+      saveState();
+    }
   }
   function qlabCueLoop(cue) {
     if (!cue) return false;
@@ -3601,7 +3828,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           const nofile = !src || btn.classList.contains("nofile");
           const context = qlabExtractContext(btn);
           const preWait = qlabDetectPreWait(btn, name);
-          const autoFollow = !!(DATA.chains && src && DATA.chains.some((c) => c.fromSrc === src));
+          const autoFollow = !!(DATA.chains && src && DATA.chains.some((c) => c.fromSrc === src)) || isTransitionCue({ src, name, ch });
           const mgBox = btn.closest(".mg");
           const mlEl = mgBox ? mgBox.querySelector(".ml") : null;
           const zone = mgBox ? "palette" : (btn.closest(".readcue") ? "readcue" : "flow");
@@ -3922,6 +4149,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     }
 
     if (!qlabInDarkScope()) qlabApplyRainDefaults(base, Array.isArray(saved) && saved.length ? saved : null);
+    qlabApplyTransitionDefaults(saved, key);
     qlabApplyDedupe();
   }
 
@@ -4847,7 +5075,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           qid: "", actId: state.act, actShort: "插入",
           src: x.src, name: x.name, ch: "s", start: 0, nofile: false,
           context: "手動插入音效（" + x.dur + "）",
-          preWait: 0, cut: "inherit", autoFollow: false, skipped: false, inserted: true
+          preWait: 0, cut: "inherit", autoFollow: isTransitionCue({ src: x.src, name: x.name, ch: "s" }), skipped: false, inserted: true
         };
         let planAt = qlabPlanCues.length;
         if (idx >= 0 && qlabCues[idx]) {
@@ -4991,6 +5219,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       const key = qlabScopeKey();
       delete state.qlabPlans[key];
       delete state.qlabStandby[key];
+      try {
+        (qlabPlanCues || []).forEach((c) => {
+          if (state.qlabLoop) delete state.qlabLoop[c.id];
+          (c.members || []).forEach((m) => { if (state.qlabLoop) delete state.qlabLoop[m.id]; });
+        });
+      } catch (e) {}
       saveState();
       qlabLoadActiveList();
       qlabRenderList();
